@@ -1,0 +1,38 @@
+import React, { useState } from 'react';
+
+function TodoList() {
+  const [task, setTask] = useState('');
+  const [tasks, setTasks] = useState([]);
+
+  const handleAdd = () => {
+    if (task.trim() !== '') {
+      setTasks([...tasks, task]);
+      setTask('');
+    }
+  };
+
+  return (
+    <div style={{ padding: '20px', maxWidth: '400px', margin: 'auto' }}>
+      <h2>To-Do List</h2>
+      <input
+        type="text"
+        value={task}
+        onChange={(e) => setTask(e.target.value)}
+        placeholder="Enter a task"
+        style={{ padding: '8px', width: '70%' }}
+      />
+      <button onClick={handleAdd} style={{ padding: '8px 12px', marginLeft: '10px' }}>
+        Add
+      </button>
+
+      <ul style={{ marginTop: '20px' }}>
+        {tasks.map((t, index) => (
+          <li key={index}>{t}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default TodoList;
+
